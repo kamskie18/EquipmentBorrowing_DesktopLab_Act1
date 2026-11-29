@@ -36,6 +36,15 @@ public class EquipmentBorrowingApiClient : IEquipmentBorrowingApiClient
                 innerException: ex
             );
         }
+        catch (OperationCanceledException ex)
+        {
+            throw new ApiException(
+                "Request timed out or commit acknowledgement was lost. The outcome is unknown — refresh and verify current records before retrying.",
+                statusCode: null,
+                errorCode: "UNKNOWN_OUTCOME",
+                innerException: ex
+            );
+        }
         catch (Exception ex)
         {
             throw new ApiException(

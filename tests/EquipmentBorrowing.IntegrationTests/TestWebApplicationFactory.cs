@@ -43,15 +43,30 @@ public class TestWebApplicationFactory : WebApplicationFactory<Program>
         });
     }
 
+    private static bool _dbInitialized;
+    private static readonly SemaphoreSlim _initLock = new(1, 1);
+
     /// <summary>
-    /// Ensures the test database is created and migrated.
-    /// Call once before the first test in a collection.
+    /// Ensures the disposable test database is freshly created and migrated
+    /// once per test run.
     /// </summary>
     public async Task EnsureDatabaseAsync()
     {
-        using var scope = Services.CreateScope();
-        var db = scope.ServiceProvider.GetRequiredService<EquipmentBorrowingDbContext>();
-        await db.Database.MigrateAsync();
+        if (_dbInitialized) return;
+        await _initLock.WaitAsync();
+        try
+        {
+            if (_dbInitialized) return;
+            using var scope = Services.CreateScope();
+            var db = scope.ServiceProvider.GetRequiredService<EquipmentBorrowingDbContext>();
+            await db.Database.EnsureDeletedAsync();
+            await db.Database.MigrateAsync();
+            _dbInitialized = true;
+        }
+        finally
+        {
+            _initLock.Release();
+        }
     }
 
     /// <summary>

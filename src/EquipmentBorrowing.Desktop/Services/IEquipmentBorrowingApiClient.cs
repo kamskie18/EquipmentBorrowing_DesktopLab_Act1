@@ -17,8 +17,9 @@ public class ApiException : Exception
         ErrorCode = errorCode;
     }
 
-    public bool IsConnectionFailure => StatusCode == null;
+    public bool IsConnectionFailure => StatusCode == null && !IsUnknownOutcome;
     public bool IsServerError => StatusCode == 500;
+    public bool IsUnknownOutcome => ErrorCode == "UNKNOWN_OUTCOME";
 }
 
 public interface IEquipmentBorrowingApiClient

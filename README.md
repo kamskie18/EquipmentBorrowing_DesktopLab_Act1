@@ -706,3 +706,20 @@ Laboratory Activity 5 evolves the Campus Equipment Borrowing System into a distr
    *(30 total tests passing across domain, application services, and API client contracts)*
 
 For detailed endpoint contracts, traceability matrices, and T01–T08 execution records, see [Lab5-Traceability-And-Verification.md](Lab5-Traceability-And-Verification.md).
+
+---
+
+## 11. Laboratory Activity 6: Automated Verification & Regression Testing
+
+Laboratory Activity 6 adds an automated HTTP + PostgreSQL integration test suite (`tests/EquipmentBorrowing.IntegrationTests`) covering `TC6-U01`–`U16`, `TC6-E01`–`E08`, and OpenAPI contract consistency.
+
+### Test Environment & Isolation
+- **Isolated Database:** `equipment_borrowing_test` on `localhost:5432` (set via `EQUIPMENT_BORROWING_DB_CONN` in `TestWebApplicationFactory`), keeping the development database `equipment_borrowing` untouched.
+- **Deterministic Fixtures:** `Lab6Fixtures` seeds `S1–S4` and `E1–E7` relative to fixed calendar date `D = 2026-11-28` before each test method.
+- **Execution:**
+  ```bash
+  dotnet test
+  ```
+  *(69 total tests passing: 30 in `EquipmentBorrowing.Tests` + 39 in `EquipmentBorrowing.IntegrationTests`)*
+
+For the full traceability matrix, execution log, defect/retest evidence (`F6-01`, `F6-02`), and `MA6-01`/`MA6-02` verification, see [Lab6-Traceability-And-Verification.md](Lab6-Traceability-And-Verification.md).
