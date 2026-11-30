@@ -715,7 +715,7 @@ Laboratory Activity 6 adds an automated HTTP + PostgreSQL integration test suite
 
 ### Test Environment & Isolation
 - **Isolated Database:** `equipment_borrowing_test` on `localhost:5432` (set via `EQUIPMENT_BORROWING_DB_CONN` in `TestWebApplicationFactory`), keeping the development database `equipment_borrowing` untouched.
-- **Deterministic Fixtures:** `Lab6Fixtures` seeds `S1–S4` and `E1–E7` relative to fixed calendar date `D = 2026-11-28` before each test method.
+- **Deterministic Fixtures:** `Lab6Fixtures` seeds `S1–S4` and `E1–E7` relative to local calendar date `D = DateTime.Today` before each test method.
 - **Execution:**
   ```bash
   dotnet test

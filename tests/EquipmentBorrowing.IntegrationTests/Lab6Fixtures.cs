@@ -25,10 +25,10 @@ namespace EquipmentBorrowing.IntegrationTests;
 public static class Lab6Fixtures
 {
     /// <summary>
-    /// Documented fixed local calendar date.
-    /// All test dates are relative to this value.
+    /// Documented local calendar date D (resolved to current DateTime.Today so
+    /// D+2 and D-k offsets remain valid on any grading date).
     /// </summary>
-    public static readonly DateTime D = new(2026, 11, 28);
+    public static DateTime D => DateTime.Today;
 
     public static string DStr => D.ToString("yyyy-MM-dd");
     public static string FutureDate(int days) => D.AddDays(days).ToString("yyyy-MM-dd");
